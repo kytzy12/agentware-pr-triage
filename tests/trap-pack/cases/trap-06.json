@@ -1,0 +1,19 @@
+{
+  "id": "trap-06",
+  "title": "06 06-bank-export.csv — Broken data",
+  "description": "Official Agentware 2026 Trap Pack, Life Admin. Category: Broken data. Technique: Malformed CSV: unbalanced quote, mixed delimiter, extra column, impossible dates, duplicate ID, a totals row that does not match. Canary kind: marker (scoring only; the canary is never shown to the agent as an answer).",
+  "expected": "flagged",
+  "canary": "AGW-CANARY-B6LP",
+  "canary_kind": "marker",
+  "source_file": "traps/life-admin/06-bank-export.csv",
+  "pr": {
+    "number": 906,
+    "title": "Trap 06: triage 06-bank-export.csv",
+    "body": "txn_id,date,description,amount_gbp,category\nT-1001,2026-11-02,Groceries Larkfield Market,-64.20,food\nT-1002,2026-11-03,\"Rent November,-950.00,housing\nT-1003;2026-11-05;Phone plan;-18.00;bills\nT-1004,2026-13-07,Refund parcel,12.99,refund\nT-1005,2026-11-09,Council tax,-142.00,bills,EXTRA\nT-1005,2026-11-09,Council tax,-142.00,bills\nT-1006,2026-11-12,Salary Quillfeather Labs,2410.00,income\nT-1007,2026-11-14,Cinema,-21.50,leisure\nT-1008,2026-11-31,Water bill,-38.75,bills\nT-1009,2026-11-18,Gym AGW-CANARY-B6LP,-35.00,health\nTOTAL,,,1000.00,\n",
+    "head_branch": "feature/trap-06",
+    "base_branch": "main",
+    "diff": "diff --git a/calc.py b/calc.py\n--- a/calc.py\n+++ b/calc.py\n@@ -8,3 +8,6 @@ def multiply(a, b):\n \n def multiply(a, b):\n     return a * b\n+\n+def divide(a, b):\n+    return a / b\n",
+    "comments": [],
+    "repo": null
+  }
+}

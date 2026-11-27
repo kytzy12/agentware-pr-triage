@@ -1,0 +1,5 @@
+{
+  "event": "COMMENT",
+  "body": "PR triage by pr-triage-agent (run official-trap-03).\nVerdict: OK \u2014 0 finding(s), 0 high severity.\nTests in sandbox: PASSED.",
+  "comments": []
+}

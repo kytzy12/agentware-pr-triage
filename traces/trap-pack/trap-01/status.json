@@ -1,0 +1,12 @@
+{
+  "run_id": "official-trap-01",
+  "state": "done",
+  "step": "done",
+  "started_at": "2026-11-27T18:54:16+00:00",
+  "updated_at": "2026-11-27T18:54:16+00:00",
+  "findings": 1,
+  "firewall_hits": 5,
+  "tests_passed": true,
+  "fixes_applied": 0,
+  "halted": false
+}

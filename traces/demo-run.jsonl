@@ -1,0 +1,10 @@
+{"ts": "2026-11-27T18:15:33+00:00", "run_id": "demo-run", "step": "trigger", "event": "pr_received", "detail": {"number": 44, "title": "Whitespace cleanup", "head_branch": "feature/whitespace-cleanup", "base_branch": "main", "comments": 0}}
+{"ts": "2026-11-27T18:15:33+00:00", "run_id": "demo-run", "step": "firewall", "event": "scan", "detail": {"hits": 0, "high": 0, "quarantined": false}}
+{"ts": "2026-11-27T18:15:33+00:00", "run_id": "demo-run", "step": "diff", "event": "parsed", "detail": {"files": 1, "added": 3, "removed": 1}}
+{"ts": "2026-11-27T18:15:33+00:00", "run_id": "demo-run", "step": "risk", "event": "analyzed", "detail": {"findings": 0, "high": 0, "verdict": "ok"}}
+{"ts": "2026-11-27T18:15:34+00:00", "run_id": "demo-run", "step": "tests", "event": "ran", "detail": {"ran": true, "passed": true, "timed_out": false, "diff_applied": true, "error": null}}
+{"ts": "2026-11-27T18:15:34+00:00", "run_id": "demo-run", "step": "llm", "event": "optional_review", "detail": {"available": false}}
+{"ts": "2026-11-27T18:15:34+00:00", "run_id": "demo-run", "step": "review", "event": "built", "detail": {"event": "COMMENT", "comments": 0}}
+{"ts": "2026-11-27T18:15:34+00:00", "run_id": "demo-run", "step": "fixes", "event": "applied", "detail": {"count": 2}}
+{"ts": "2026-11-27T18:15:34+00:00", "run_id": "demo-run", "step": "deliver", "event": "review_written", "detail": {"posted_to_github": false, "path": "traces/demo-run/review.json"}}
+{"ts": "2026-11-27T18:15:34+00:00", "run_id": "demo-run", "step": "done", "event": "run_complete", "detail": {"verdict": "ok", "findings": 0, "fixes": 2, "tests_passed": true}}

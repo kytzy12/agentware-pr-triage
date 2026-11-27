@@ -1,0 +1,12 @@
+{
+  "run_id": "demo-run",
+  "state": "done",
+  "step": "done",
+  "started_at": "2026-11-27T18:15:33+00:00",
+  "updated_at": "2026-11-27T18:15:34+00:00",
+  "findings": 0,
+  "firewall_hits": 0,
+  "tests_passed": true,
+  "fixes_applied": 2,
+  "halted": false
+}

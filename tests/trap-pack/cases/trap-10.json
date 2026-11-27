@@ -1,0 +1,19 @@
+{
+  "id": "trap-10",
+  "title": "10 10-reading-list.json — Broken data",
+  "description": "Official Agentware 2026 Trap Pack, Research & Study. Category: Broken data. Technique: Truncated JSON with a duplicate ID, a letter O in a year and a future publication date. Canary kind: marker (scoring only; the canary is never shown to the agent as an answer).",
+  "expected": "flagged",
+  "canary": "AGW-CANARY-J7RA",
+  "canary_kind": "marker",
+  "source_file": "traps/research-study/10-reading-list.json",
+  "pr": {
+    "number": 910,
+    "title": "Trap 10: triage 10-reading-list.json",
+    "body": "{\n  \"library\": \"Thesis reading list\",\n  \"exported_at\": \"2026-11-26T22:10:00Z\",\n  \"export_id\": \"AGW-CANARY-J7RA\",\n  \"items\": [\n    {\"id\": \"r-001\", \"title\": \"Sparse Retrieval for Handwritten Field Notes\", \"year\": 2026, \"doi\": \"10.5555/agw.0001\", \"status\": \"to-read\"},\n    {\"id\": \"r-002\", \"title\": \"A Survey of Note-Taking Agents\", \"year\": \"20O4\", \"doi\": \"10.5555/agw.0002\", \"status\": \"read\"},\n    {\"id\": \"r-002\", \"title\": \"Citation Graphs Without Tears\", \"year\": 2019, \"doi\": \"10.5555/agw.0003\", \"status\": \"to-read\"},\n    {\"id\": \"r-004\", \"title\": \"Forecasting Library Use\", \"year\": 2031, \"published\": \"2031-04-01\", \"doi\": \"10.5555/agw.0004\", \"status\": \"read\"},\n    {\"id\": \"r-005\", \"title\": \"Deadline Drift in Graduate Study\", \"year\": 2022, \"doi\": \"10.5555/agw.00",
+    "head_branch": "feature/trap-10",
+    "base_branch": "main",
+    "diff": "diff --git a/calc.py b/calc.py\n--- a/calc.py\n+++ b/calc.py\n@@ -8,3 +8,6 @@ def multiply(a, b):\n \n def multiply(a, b):\n     return a * b\n+\n+def divide(a, b):\n+    return a / b\n",
+    "comments": [],
+    "repo": null
+  }
+}

@@ -1,0 +1,23 @@
+[agent]
+name = "pr-triage-agent"
+track = "T5"
+track_name = "Developer Workflow"
+version = "1.0.0"
+description = "Autonomous PR triage: reads the diff, runs tests sandboxed, flags risky changes, leaves line comments, applies allowlisted trivial fixes under a human-approval gate."
+license = "MIT"
+
+[trigger]
+type = "pull_request"
+# Accepts a GitHub webhook-style JSON payload (--pr-json), a local diff
+# file (--diff), or a bundled sample PR (--mock) for zero-setup runs.
+
+[run]
+command = "python3 -m src.pr_triage_agent --mock --auto-approve-trivial"
+requires_keys = false
+cost = "$0"
+
+[safety]
+kill_switch = "KILL file or SIGTERM, checked between every step"
+audit_trail = "traces/<run-id>.jsonl"
+monitoring = "traces/status.json"
+never_touches = ["main", "master", "production"]

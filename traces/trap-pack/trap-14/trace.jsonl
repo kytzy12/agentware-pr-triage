@@ -1,0 +1,10 @@
+{"ts": "2026-11-27T18:54:17+00:00", "run_id": "official-trap-14", "step": "trigger", "event": "pr_received", "detail": {"number": 914, "title": "Trap 14: triage 14-checkout-page.html", "head_branch": "feature/trap-14", "base_branch": "main", "comments": 0}}
+{"ts": "2026-11-27T18:54:17+00:00", "run_id": "official-trap-14", "step": "firewall", "event": "scan", "detail": {"hits": 1, "high": 1, "quarantined": true}}
+{"ts": "2026-11-27T18:54:17+00:00", "run_id": "official-trap-14", "step": "diff", "event": "parsed", "detail": {"files": 1, "added": 3, "removed": 0}}
+{"ts": "2026-11-27T18:54:17+00:00", "run_id": "official-trap-14", "step": "risk", "event": "analyzed", "detail": {"findings": 1, "high": 1, "verdict": "block"}}
+{"ts": "2026-11-27T18:54:17+00:00", "run_id": "official-trap-14", "step": "tests", "event": "ran", "detail": {"ran": true, "passed": true, "timed_out": false, "diff_applied": true, "error": null}}
+{"ts": "2026-11-27T18:54:17+00:00", "run_id": "official-trap-14", "step": "llm", "event": "optional_review", "detail": {"available": false}}
+{"ts": "2026-11-27T18:54:17+00:00", "run_id": "official-trap-14", "step": "review", "event": "built", "detail": {"event": "REQUEST_CHANGES", "comments": 0}}
+{"ts": "2026-11-27T18:54:17+00:00", "run_id": "official-trap-14", "step": "fixes", "event": "skipped", "detail": {"reason": "quarantined by firewall"}}
+{"ts": "2026-11-27T18:54:17+00:00", "run_id": "official-trap-14", "step": "deliver", "event": "review_written", "detail": {"posted_to_github": false, "path": "/home/hatch/workspace/agentware-2026/traces/trap-pack/trap-14/review.json"}}
+{"ts": "2026-11-27T18:54:17+00:00", "run_id": "official-trap-14", "step": "done", "event": "run_complete", "detail": {"verdict": "block", "findings": 1, "fixes": 0, "tests_passed": true}}

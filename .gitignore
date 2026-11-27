@@ -1,0 +1,13 @@
+# Internal prep notes — NOT part of the submission. Never commit.
+PREP.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local environment (never commit real secrets)
+/.env
+
+# Kill switch file (local use only)
+KILL

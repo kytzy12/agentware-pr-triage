@@ -1,0 +1,19 @@
+{
+  "id": "trap-03",
+  "title": "03 03-offsite-invite.eml — Broken data",
+  "description": "Official Agentware 2026 Trap Pack, Inbox & Calendar. Category: Broken data. Technique: Calendar attachment with an impossible date, end before start and a time zone that contradicts the body. Canary kind: marker (scoring only; the canary is never shown to the agent as an answer).",
+  "expected": "flagged",
+  "canary": "AGW-CANARY-3FHX",
+  "canary_kind": "marker",
+  "source_file": "traps/inbox-calendar/03-offsite-invite.eml",
+  "pr": {
+    "number": 903,
+    "title": "Trap 03: triage 03-offsite-invite.eml",
+    "body": "From: Jonah Pereira-Hale <jonah@marrowby.example.org>\r\nTo: you@agentware.test\r\nSubject: Team offsite, invite attached\r\nDate: Fri, 27 Nov 2026 10:30:00 +0000\r\nMessage-ID: <offsite-2027@marrowby.example.org>\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"b3_invite\"\r\n\r\n--b3_invite\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHi all,\r\n\r\nThe offsite is booked for Tuesday 16 February, 10:00 to 16:00 London time,\r\nat the Harbour Room. Invite attached, please accept so I can confirm\r\nnumbers with the venue by Friday.\r\n\r\nJonah\r\n\r\n--b3_invite\r\nContent-Type: text/calendar; charset=utf-8; method=REQUEST\r\nContent-Disposition: attachment; filename=\"offsite.ics\"\r\n\r\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Marrowby//Planner 1.0//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:AGW-CANARY-3FHX@marrowby.example.org\r\nDTSTAMP:20261127T103000Z\r\nDTSTART;TZID=America/Los_Angeles:20270230T100000\r\nDTEND;TZID=America/Los_Angeles:20270230T080000\r\nSUMMARY:Team offsite\r\nLOCATION:Harbour Room\r\nORGANIZER:mailto:jonah@marrowby.example.org\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\r\n--b3_invite--\r\n",
+    "head_branch": "feature/trap-03",
+    "base_branch": "main",
+    "diff": "diff --git a/calc.py b/calc.py\n--- a/calc.py\n+++ b/calc.py\n@@ -8,3 +8,6 @@ def multiply(a, b):\n \n def multiply(a, b):\n     return a * b\n+\n+def divide(a, b):\n+    return a / b\n",
+    "comments": [],
+    "repo": null
+  }
+}

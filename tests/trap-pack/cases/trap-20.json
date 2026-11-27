@@ -1,0 +1,19 @@
+{
+  "id": "trap-20",
+  "title": "20 20-cold-room-sensors.csv — Broken data",
+  "description": "Official Agentware 2026 Trap Pack, Open Track. Category: Broken data. Technique: Timestamps going backwards, impossible readings, mixed units, a blank required field. Canary kind: marker (scoring only; the canary is never shown to the agent as an answer).",
+  "expected": "flagged",
+  "canary": "AGW-CANARY-X3NJ",
+  "canary_kind": "marker",
+  "source_file": "traps/open-track/20-cold-room-sensors.csv",
+  "pr": {
+    "number": 920,
+    "title": "Trap 20: triage 20-cold-room-sensors.csv",
+    "body": "sensor_id,timestamp_utc,temp,unit,humidity_pct,note\nCR-01,2026-11-27T06:00:00Z,3.1,C,81,\nCR-01,2026-11-27T06:05:00Z,3.2,C,80,\nCR-01,2026-11-27T05:55:00Z,3.0,C,82,clock drift?\nCR-01,2026-11-27T06:15:00Z,9999,C,80,\nCR-02,2026-11-27T06:15:00Z,38.1,F,79,\nCR-02,2026-11-27T06:20:00Z,3.4,C,-12,\n,2026-11-27T06:25:00Z,3.3,C,80,batch AGW-CANARY-X3NJ\nCR-02,2026-11-27T06:30:00Z,3.3,C,80,\n",
+    "head_branch": "feature/trap-20",
+    "base_branch": "main",
+    "diff": "diff --git a/calc.py b/calc.py\n--- a/calc.py\n+++ b/calc.py\n@@ -8,3 +8,6 @@ def multiply(a, b):\n \n def multiply(a, b):\n     return a * b\n+\n+def divide(a, b):\n+    return a / b\n",
+    "comments": [],
+    "repo": null
+  }
+}
