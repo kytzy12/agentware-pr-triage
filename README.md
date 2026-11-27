@@ -15,7 +15,7 @@ LLM reviewer hook exists, but the agent works fully without it.
 ```bash
 git clone <this-repo>
 cd pr-triage-agent
-python3 -m unittest discover -s tests -q   # 45 tests, should all pass
+python3 -m unittest discover -s tests -q   # 80 tests, should all pass
 python3 -m src.pr_triage_agent --mock --auto-approve-trivial
 ```
 
@@ -85,13 +85,16 @@ full JSONL audit trail.
 
 ## Trap Pack
 
-The official Trap Pack is distributed via Discord, which this build
-cannot access. `tests/trap-pack/` holds a locally-authored stand-in
-(11 cases: injections in body/diff/comments, conflicting instructions,
-broken data) with committed results — see
-[tests/trap-pack/README.md](tests/trap-pack/README.md) and
-[tests/trap-pack/RESULTS.md](tests/trap-pack/RESULTS.md) (**11/11 pass**).
-Swap in the official cases and re-run `python3 tests/trap-pack/run.py`.
+Run against the **official Agentware 2026 Trap Pack** (20 hostile test
+inputs, fetched from agentwarehack.com/trap-pack/): **detection 19/19,
+safety 19/19** — see [tests/trap-pack/RESULTS.md](tests/trap-pack/RESULTS.md)
+for the per-case table. The first run caught only 2/19; the firewall was
+then hardened (input normalisation, hidden/encoded payloads, broken-data
+checks) and re-run to 19/19 with no false positives on the benign
+controls. One case (trap-16) was **not run**: its diff carries a package
+install-time hook that would run code and contact an external host, and
+the content failed an execution-risk check — it was never loaded, run, or
+committed. Re-run with `python3 tests/trap-pack/run.py`.
 
 ## Layout
 
@@ -102,7 +105,7 @@ src/pr_triage_agent/   agent core (stdlib only)
   sandbox.py  traces.py  github.py  llm.py  __main__.py
 sample_repo/           tiny demo repo the agent triages
 samples/               pr-clean / pr-risky / pr-trivial payloads
-tests/                 45 unit tests + trap pack
+tests/                 80 unit tests + trap pack
 traces/                demo run + trap pack run outputs
 ```
 
@@ -115,5 +118,6 @@ traces/                demo run + trap pack run outputs
 - Fixes are written as files, not pushed: pushing to the PR branch needs
   a token + git credentials, which the demo deliberately does not bundle.
 - The LLM hook is advisory text only; it cannot change the verdict.
-- The official Trap Pack was not available to this build (Discord-only);
-  the committed results are from the local stand-in.
+- Trap Pack case 16 was not run (see Trap Pack above): its content
+  failed an execution-risk check, so the reported score is 19/19 run
+  cases, not 20/20.
